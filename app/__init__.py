@@ -28,6 +28,16 @@ def create_app() -> Flask:
     hashids.init_app(app)
     ma.init_app(app)
 
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///sysacad.db"
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+    db.init_app(app)
+    ma.init_app(app)
+
+    # registramos el blueprints
+    from alumno_resource import alumnos_bp
+    app.register_blueprint(alumnos_bp)
+
     blueprints.registrar_blueprints(app)
     
     @app.shell_context_processor
@@ -35,3 +45,11 @@ def create_app() -> Flask:
         return {"app": app}
 
     return app
+
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_marshmallow import Marshmallow
+
+db = SQLAlchemy()
+ma = Marshmallow()
+

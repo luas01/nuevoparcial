@@ -1,6 +1,6 @@
 def registrar_blueprints(app):
     from app.resources import (home, universidad_bp, area_bp, tipodocumento_bp, tipodedicacion_bp, categoriacargo_bp, grupo_bp, grado_bp,
-                                departamento_bp, certificado_bp, tipo_especialidad_bp, plan_bp,cargo_bp, alumno_bp, autoridad_bp, facultad_bp,especialidad_bp, materia_bp, orientacion_bp)
+                                departamento_bp, certificado_bp, tipo_especialidad_bp, plan_bp,cargo_bp, alumno_bp, autoridad_bp, facultad_bp,especialidad_bp, materia_bp, orientacion_bp, alumnos_bp)
     app.register_blueprint(home, url_prefix='/api/v1')
     app.register_blueprint(universidad_bp, url_prefix='/api/v1')
     app.register_blueprint(area_bp, url_prefix='/api/v1')
@@ -20,3 +20,4 @@ def registrar_blueprints(app):
     app.register_blueprint(especialidad_bp, url_prefix='/api/v1')
     app.register_blueprint(materia_bp, url_prefix='/api/v1')
     app.register_blueprint(orientacion_bp, url_prefix='/api/v1')
+    app.register_blueprint(alumnos_bp,url_prefix='/api/v1')

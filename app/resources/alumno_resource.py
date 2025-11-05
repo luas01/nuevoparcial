@@ -1,7 +1,8 @@
 from flask import jsonify, Blueprint, request
-
+from flask import Blueprint, jsonify, abort
 from app.mapping.alumno_mapping import AlumnoMapping
 from app.services.alumno_service import AlumnoService
+from models import Alumno, Especialidad, Facultad  
 
 alumno_bp = Blueprint('alumno', __name__)
 alumno_mapping = AlumnoMapping()
@@ -32,3 +33,26 @@ def actualizar(id):
 def borrar_por_id(id):
     AlumnoService.borrar_por_id(id)
     return jsonify("Alumno borrado exitosamente"), 200
+
+
+
+
+alumnos_bp = Blueprint("alumnos_bp", __name__)
+
+@alumnos_bp.route("/especialidades/<int:id>/alumnos", methods=["GET"])
+def get_alumnos_por_especialidad(id):
+    especialidad = Especialidad.query.get(id)
+    if not especialidad:
+        abort(404, description="Especialidad no encontrada")
+
+    facultad = Facultad.query.get(especialidad.facultad_id)
+    alumnos = Alumno.query.filter_by(especialidad_id=id).all()
+
+    return jsonify({
+        "especialidad": especialidad.nombre,
+        "facultad": facultad.nombre if facultad else "No asignada",
+        "alumnos": [a.serialize() for a in alumnos]
+    })
+
+
+
